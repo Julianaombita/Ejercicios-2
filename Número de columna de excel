@@ -1,0 +1,29 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Solution {
+public:
+    int titleToNumber(string columnTitle) {
+        int resultado = 0;
+
+        for (char c : columnTitle) {
+            int valor = c - 'A' + 1;
+
+            resultado = resultado * 26 + valor;
+        }
+
+        return resultado;
+    }
+};
+
+int main() {
+    Solution s;
+
+    string columna = "AB"; 
+    int numero = s.titleToNumber(columna);
+
+    cout << "La columna \"" << columna << "\" corresponde al número: " << numero << endl;
+
+    return 0;
+}
